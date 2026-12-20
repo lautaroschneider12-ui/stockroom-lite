@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local-first, open-source inventory manager.">
+  <title>Stockroom Lite — Inventory</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script defer src="src/inventory.js"></script>
+  <script defer src="src/xlsx.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">SL</span><div>Stockroom <b>Lite</b><small>Inventory manager</small></div></div>
+    <nav aria-label="Navigation"><a class="nav-active" aria-current="page" href="#inventory">Inventory</a><a href="#backup">Backup &amp; data</a></nav>
+    <p class="sidebar-footer">Local storage<br><span>Data stays in this browser.</span></p>
+  </aside>
+  <main id="inventory">
+    <header class="page-head"><div><h1>Inventory</h1><p>Manage stock, find parts and export your records.</p></div><button id="add" class="primary">+ Add item</button></header>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section class="stats" aria-label="Inventory overview">
+      <div class="stat"><span>Total items</span><strong id="item-count">0</strong><small>Unique barcodes</small></div>
+      <div class="stat"><span>Units in stock</span><strong id="unit-count">0</strong><small>Across all items</small></div>
+      <div class="stat warning"><span>Low stock</span><strong id="low-count">0</strong><small>1–5 units remaining</small></div>
+      <div class="stat danger"><span>Out of stock</span><strong id="out-count">0</strong><small>Zero units remaining</small></div>
+    </section>
+    <section class="panel scan"><div><h2>Scan a barcode</h2><p>Use a USB scanner in keyboard mode, or type the code and press Enter.</p></div><form id="scan-form"><label class="sr-only" for="scan-input">Barcode scanner input</label><input id="scan-input" maxlength="100" autocomplete="off" placeholder="Scan or enter barcode"><button type="submit">Find / add</button></form></section>
+    <section class="panel records">
+      <div class="section-heading"><div><h2>Stock records</h2><p id="record-count">0 items</p></div><button id="export" class="secondary">Export Excel (.xlsx)</button></div>
+      <div class="filters"><label class="search"><span class="sr-only">Search inventory</span><input id="search" type="search" placeholder="Search barcode, part or location"></label><label><span class="sr-only">Stock status</span><select id="filter"><option value="all">All stock</option><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></label></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Barcode</th><th scope="col">Part name</th><th scope="col">Location</th><th scope="col" class="number">Quantity</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div id="empty" hidden><h3>No matching items</h3><p>Add an item or change your filters.</p></div>
+    </section>
+    <section id="backup" class="panel backup"><div><h2>Backup &amp; data</h2><p>Save a JSON backup to move or restore your inventory. Import replaces current records.</p></div><div class="backup-actions"><button id="demo" class="secondary">Load demo data</button><button id="download" class="secondary">Save backup</button><button id="import" class="secondary">Import backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></section>
+    <footer>Stockroom Lite · Open-source inventory tool · No account required</footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <div class="dialog-heading"><h2 id="editor-title">Add item</h2><button type="button" id="close" class="icon-button" aria-label="Close">×</button></div>
+      <label>Barcode<input id="barcode" required maxlength="100" autocomplete="off" placeholder="e.g. 0001001001"></label>
+      <label>Part name<input id="name" required maxlength="160" placeholder="e.g. Air filter"></label>
+      <div class="form-row"><label>Location<input id="location" maxlength="60" placeholder="e.g. A-01"></label><label>Quantity<input id="quantity" type="number" min="0" max="999999999" step="1" value="0" required></label></div>
+      <p id="form-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="cancel" class="secondary">Cancel</button><button type="submit" class="primary">Save item</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

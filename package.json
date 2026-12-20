@@ -1,0 +1,9 @@
+{
+  "name": "stockroom-lite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first, dependency-free inventory manager",
+  "license": "MIT",
+  "scripts": {"test": "node --test tests/inventory.test.js"},
+  "engines": {"node": ">=20"}
+}
